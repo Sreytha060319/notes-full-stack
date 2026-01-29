@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\cheahun\\Desktop\\full-stack\\backend\\backend.csproj": {}
+    "C:\\Users\\cheahun\\full-stack-notes\\backend\\backend.csproj": {}
   },
   "projects": {
-    "C:\\Users\\cheahun\\Desktop\\full-stack\\backend\\backend.csproj": {
+    "C:\\Users\\cheahun\\full-stack-notes\\backend\\backend.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\cheahun\\Desktop\\full-stack\\backend\\backend.csproj",
+        "projectUniqueName": "C:\\Users\\cheahun\\full-stack-notes\\backend\\backend.csproj",
         "projectName": "backend",
-        "projectPath": "C:\\Users\\cheahun\\Desktop\\full-stack\\backend\\backend.csproj",
+        "projectPath": "C:\\Users\\cheahun\\full-stack-notes\\backend\\backend.csproj",
         "packagesPath": "C:\\Users\\cheahun\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\cheahun\\Desktop\\full-stack\\backend\\obj\\",
+        "outputPath": "C:\\Users\\cheahun\\full-stack-notes\\backend\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\cheahun\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -44,6 +44,10 @@
         "net9.0": {
           "targetAlias": "net9.0",
           "dependencies": {
+            "BCrypt.Net-Next": {
+              "target": "Package",
+              "version": "[4.0.3, )"
+            },
             "Dapper": {
               "target": "Package",
               "version": "[2.1.66, )"
@@ -60,13 +64,27 @@
               "target": "Package",
               "version": "[6.1.1, )"
             },
+            "Microsoft.EntityFrameworkCore.Design": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[9.0.0, )"
+            },
             "MySqlConnector": {
               "target": "Package",
               "version": "[2.4.0, )"
             },
+            "Pomelo.EntityFrameworkCore.MySql": {
+              "target": "Package",
+              "version": "[9.0.0, )"
+            },
             "Swashbuckle.AspNetCore": {
               "target": "Package",
               "version": "[9.0.4, )"
+            },
+            "System.IdentityModel.Tokens.Jwt": {
+              "target": "Package",
+              "version": "[8.15.0, )"
             }
           },
           "imports": [

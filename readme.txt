@@ -1,58 +1,56 @@
-Full-Stack Notes App
+Full-Stack Notes App:
 
-+ A full-stack note-taking application built with Vue.js (frontend), C# .NET minimal API (backend), and MySQL (via WAMP server) as the database.
+A full-stack note-taking application with authentication, built with Vue.js 3, C# .NET 8 Minimal API, MySQL, and JWT authentication.
 
-Features
++  Features
+- User Authentication: Register, login, and JWT-based session management
+- CRUD Operations: Create, read, update, delete notes
+- Advanced Search: Search notes by title or content
+- Sorting: Sort by creation date or title (ascending/descending)
+- Pagination: Browse notes with page navigation
+- Responsive UI: Clean, modern interface
+- Protected API: JWT authentication for all endpoints
 
-User can create, update, delete, and view notes.
-Search notes by title or content.
-Sort notes by creation date or title (ascending/descending).
-Pagination support for listing notes.
-Fully functional REST API with C# .NET and Dapper.
++ Tech Stack
+Frontend: Vue.js 3 + Composition API + Pinia + Vue Router + Tailwind CSS
 
-Tech Stack
-Frontend: Vue.js 3 + Axios
++ Backend: C# .NET 8 Minimal API
 
-Backend: C# .NET 7 Minimal API
+- Database: MySQL (WAMP/XAMPP/microsoftSQL Server)
+- Data Access: Dapper (micro-ORM)
+- Authentication: JWT (JSON Web Tokens)
+- API Docs: Swagger/OpenAPI
 
-Database: MySQL (using WAMP server)
-ORM: Dapper
-Dev Tools: Swagger for API testing
-Database Setup
-
-+ Run the following commands in MySQL/WAMP to create the database and tables:
-
-CREATE DATABASE IF NOT EXISTS notesdb;
-USE notesdb;
-
-CREATE TABLE Users (
-    Id CHAR(36) NOT NULL PRIMARY KEY,
-    Email VARCHAR(256) NOT NULL UNIQUE,
-    PasswordHash BLOB NOT NULL,
-    CreatedAt DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
-);
-
-CREATE TABLE Notes (
-    Id CHAR(36) NOT NULL PRIMARY KEY,
-    UserId CHAR(36) NOT NULL,
-    Title VARCHAR(200) NOT NULL,
-    Content TEXT NULL,
-    CreatedAt DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    UpdatedAt DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    CONSTRAINT FK_Notes_Users FOREIGN KEY (UserId) REFERENCES Users(Id) ON DELETE CASCADE
-);
-
-CREATE INDEX IX_Notes_UserId_CreatedAt ON Notes(UserId, CreatedAt DESC);
+📋 Prerequisites
+- .NET 8 SDK
+- Node.js 18+
+- MySQL (via WAMP/XAMPP/Microsoft SQL Server)
+- Git
 
 + How to Run
 
 + Backend
 
 cd backend
-dotnet run
+
++ install package:
+dotnet add package Microsoft.EntityFrameworkCore --version 9.0.0
+dotnet add package Microsoft.EntityFrameworkCore.Design --version 9.0.0
+dotnet add package Pomelo.EntityFrameworkCore.MySql --version 9.0.0
+dotnet tool install --global dotnet-ef
 
 
-API runs on: http://localhost:5000
++ Run the following commands in MySQL/WAMP or xamp just change connection db at appsetting.json if use Microsoft sql server :
+
+- must create db name:  NotesDb ; 
+- run donet command to migrate:  
+	+ dotnet ef migrations add InitialCreate ;
+	+ dotnet ef database update ; 
+	+ dotnet build ;
+        + dotnet run ; 
+
+
+API runs on: http://localhost:5217
 
 + Frontend
 
@@ -65,8 +63,7 @@ npm run dev
 
 + Use Swagger at http://localhost:5000/swagger to test the backend APIs.
 
-+ Notes
++ now can be testing.
 
-This project uses a fixed demo user with GUID aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa for simplicity.
 
-Make sure MySQL is running in WAMP before starting the backend.
+
